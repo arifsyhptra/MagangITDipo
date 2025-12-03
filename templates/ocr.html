@@ -1,0 +1,11 @@
+<h1>OCR Extract</h1>
+
+<form method="POST" enctype="multipart/form-data">
+    <input type="file" name="file" required>
+    <button type="submit">Run OCR</button>
+</form>
+
+{% if text %}
+<h3>Result:</h3>
+<pre>{{ text }}</pre>
+{% endif %}

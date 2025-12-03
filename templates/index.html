@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Main Menu</title>
+
+    <style>
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: linear-gradient(135deg, #4e73df, #1cc88a);
+            height: 100vh;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+        }
+
+        .container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 40px 50px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25);
+        }
+
+        h1 {
+            margin-bottom: 30px;
+            font-size: 32px;
+            font-weight: 700;
+        }
+
+        .btn {
+            display: block;
+            width: 250px;
+            padding: 15px 20px;
+            margin: 15px auto;
+            font-size: 18px;
+            font-weight: 600;
+            color: white;
+            background: #2e59d9;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: 0.25s;
+            text-decoration: none;
+        }
+
+        .btn:hover {
+            background: #224abe;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+        }
+
+        .btn.green {
+            background: #1cc88a;
+        }
+        .btn.green:hover {
+            background: #17a673;
+        }
+
+        .btn.orange {
+            background: #f6c23e;
+            color: black;
+        }
+        .btn.orange:hover {
+            background: #dda20a;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Welcome</h1>
+
+        <a class="btn" href="{{ url_for('ocr_page') }}">OCR Reader</a>
+
+        <a class="btn green" href="{{ url_for('signature_page') }}">Digital Signature</a>
+
+        <a class="btn orange" href="{{ url_for('auto_report_page') }}">Laporan Magang Otomatis</a>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Hasil Laporan Magang</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 25px;
+            background-color: #fafafa;
+        }
+        .container {
+            max-width: 780px;
+            margin: auto;
+            background: white;
+            padding: 25px 30px;
+            border-radius: 12px;
+            box-shadow: 0px 0px 10px rgba(0,0,0,0.08);
+        }
+        h2 {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .keywords-box {
+            margin-bottom: 25px;
+            padding: 12px;
+            background: #e9f1ff;
+            border-left: 5px solid #005fcc;
+            border-radius: 8px;
+        }
+
+        .paragraph-box {
+            background: #f3f3f3;
+            padding: 15px 15px 15px 15px;
+            border-left: 5px solid #007bff;
+            margin-bottom: 25px;
+            border-radius: 8px;
+            position: relative;
+        }
+
+        .copy-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 6px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        .copy-btn:hover {
+            background: #005fcc;
+        }
+
+        .back-btn {
+            display: block;
+            width: 200px;
+            margin: 30px auto 0;
+            text-align: center;
+            padding: 12px;
+            background-color: #007bff;
+            color: white;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 16px;
+        }
+
+        .back-btn:hover {
+            background-color: #005fcc;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Hasil Laporan Magang</h2>
+
+        <div class="keywords-box">
+            <strong>Kata kunci yang digunakan:</strong><br>
+            • {{ k1 }} <br>
+            • {{ k2 }} <br>
+            • {{ k3 }}
+        </div>
+
+        <!-- PARAGRAF 1 -->
+        <div class="paragraph-box" id="p1-box">
+            <button class="copy-btn" onclick="copyText('p1-text')">Copy</button>
+            <p id="p1-text">{{ p1 }}</p>
+        </div>
+
+        <!-- PARAGRAF 2 -->
+        <div class="paragraph-box" id="p2-box">
+            <button class="copy-btn" onclick="copyText('p2-text')">Copy</button>
+            <p id="p2-text">{{ p2 }}</p>
+        </div>
+
+        <!-- PARAGRAF 3 -->
+        <div class="paragraph-box" id="p3-box">
+            <button class="copy-btn" onclick="copyText('p3-text')">Copy</button>
+            <p id="p3-text">{{ p3 }}</p>
+        </div>
+
+        <a href="{{ url_for('auto_report_page') }}" class="back-btn">Buat Laporan Lagi</a>
+    </div>
+
+    <script>
+        function copyText(id) {
+            const text = document.getElementById(id).innerText;
+            navigator.clipboard.writeText(text)
+                .then(() => alert("Paragraf berhasil dicopy!"))
+                .catch(() => alert("Gagal menyalin teks"));
+        }
+    </script>
+
+</body>
+</html>

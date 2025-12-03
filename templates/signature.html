@@ -1,0 +1,17 @@
+<h1>Digital Signature</h1>
+
+<p>{{ message }}</p>
+
+<form method="POST" enctype="multipart/form-data">
+    <label>Upload File:</label>
+    <input type="file" name="file" required>
+
+    <button name="action" value="sign">Generate Signature</button>
+
+    <br><br><hr><br>
+
+    <label>Upload Signature (.sig):</label>
+    <input type="file" name="sig_file">
+
+    <button name="action" value="verify">Verify Signature</button>
+</form>
